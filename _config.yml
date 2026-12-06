@@ -118,6 +118,7 @@ plugins:
 collections:
   chapters:
     output: true
+    permalink: /:collection/:path/
   pages:
     output: true
     permalink: /:slug:output_ext
