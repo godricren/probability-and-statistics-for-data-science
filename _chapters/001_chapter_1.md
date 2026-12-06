@@ -1,3 +1,9 @@
+
+---
+title: "Chapter 1 Basic Probability Theory"
+slug: "chapter-01-basic-probability-theory"
+---
+
 # Basic Probability Theory
 
 In this chapter we introduce the mathematical framework of probability theory, which makes it possible to reason about uncertainty in a principled way using the theory. Appendix A contains a review of basic set-theory concepts.
