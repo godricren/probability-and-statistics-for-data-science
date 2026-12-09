@@ -1,16 +1,18 @@
 ---
-title: "Chapter 1 Basic Probability Theory"
+title: "第一章 概率论基础"
 slug: "chapter-01-basic-probability-theory"
 ---
 
-# Basic Probability Theory
-
-In this chapter we introduce the mathematical framework of probability theory, which makes it possible to reason about uncertainty in a principled way using the theory. Appendix A contains a review of basic set-theory concepts.
+# 概率论基础
 
 本章介绍概率论的数学基础知识，使我们能够运用该理论，以有章可循的方式对不确定性进行推理。附录A中回顾了集合论的基本概念。
 
-## 1.1 Probability space 概率空间
+## 1.1 概率空间
 
-Our goal is to build a 
- 
+我们的目的是使用数学知识来表示或分析不确定的现象，例如，投掷骰子的结果，明天的天气，NBA比赛的结果等等。为此，我们把所关注的事件建模为一个有很多（或者无限）个互斥结果的随机试验。
+
+除了结果较少的简单情况外，人们通常基于随机试验结果的集合进行推理，这样的集合也被称为**事件**`event`。为了量化试验结果属于某一特定事件的可能性有多大，我们为该事件赋予一个概率`probability`。更严格地说，我们定义一个测度`measure`（回顾一下，测度是一个将集合映射为实数的函数），由它为每个所关注的事件赋予概率。
+
+ 更正式地说，随机试验是通过**概率空间**`probability space`来刻画的。
+
 
