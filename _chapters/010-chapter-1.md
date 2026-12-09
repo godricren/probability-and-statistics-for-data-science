@@ -17,5 +17,8 @@ slug: "chapter-01-basic-probability-theory"
 
 **定义 1.1.1** 概率空间由三元组( $\Omega$, $\mathcal{F}$, $P$)表示:
 * 样本空间 $\Omega$ 随机试验所有可能结果的集合
-* 事件域 $\mathcal{F}$,
+* 事件域 $\mathcal{F}$/ $\sigma\text{-algebar}$ 所关注事件构成的集合
+* 概率测度 $P$ 为每个事件赋予概率的函数
+
+样本空间既可以是**离散的**也可是**连续的**。
 
