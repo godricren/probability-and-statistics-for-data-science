@@ -1,4 +1,3 @@
-
 ---
 title: "Chapter 1 Basic Probability Theory"
 slug: "chapter-01-basic-probability-theory"

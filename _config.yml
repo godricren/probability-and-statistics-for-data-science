@@ -1,104 +1,62 @@
 remote_theme: jasongrimes/jekyll-chapterbook
 
-title: Jekyll Chapterbook
-longtitle: Jekyll Chapterbook Theme
-author: Jason Grimes
-email: jason@grimesit.com
+title: Probability and Statistics for Data Science        # ← 改：书名（显示在页面标题）
+longtitle: Probability and Statistics for Data Science   # ← 改：长标题
+author: godricren                                         # ← 改：作者名（版权栏会用到）
 description: >
-  A Jekyll theme based on GitBook with support for chapters and parts.
+  Probability and statistics for data science, 正体中文双语.  # ← 改：站点描述（SEO）
 
-# If baseurl_canonical is set,
-# a <link rel="canonical"> tag will be added to the head of each page,
-# to disambiguate links for search engines.
-baseurl_canonical: https://jasongrimes.github.io/jekyll-chapterbook
+baseurl_canonical: https://godricren.github.io/probalitiy-and-statistics-for-data-science
+# ↑ 改：你自己的站点正式地址（原来指向 jasongrimes 的 demo）
 
-# A copyright notice will be shown at the bottom of each page,
-# with the current year and the author name.
-# Set a url to link to a copyright page.
-# Set a start_year to have the copyright render as "start_year - current_year" (if the years are different)
-# Set copyright: false to disable.
 copyright:
-  start_year: 2023
+  start_year: 2026          # ← 改：起始年份（原来 2023）
   url: /book.html
 
-# Customize the link favicon in header. Will be {{site.baseurl}}/{{site.favicon_path}}
-favicon_path: assets/gitbook/images/favicon.ico
+favicon_path: assets/gitbook/images/favicon.ico   # 不用改，图片来自主题
 
-#
-# Navigation menus
-#
-
-# Breadcrumbs for book contents.
-# The book and contents pages need to be made manually.
-# All "url" variables should have a leading slash.
 bookcrumbs:
   book_url: /book.html
   contents_url: /contents.html
   book_icon: assets/gitbook/images/apple-touch-icon-precomposed-152.png
 
-# Links shown above the TOC in the sidebar
-# All "url" variables should have a leading slash.
 sidebar_nav_top:
-- label: Jekyll Chapterbook Theme
+- label: Home               # ← 改：顶部导航（原来 "Jekyll Chapterbook Theme"）
   url: /index.html
 
-# Links shown below the TOC in the sidebar
-# All "url" variables should have a leading slash.
 sidebar_nav_bottom:
-- label: Draft outline
-  url: /outline.html
-- label: Fork at GitHub
-  url: https://github.com/jasongrimes/jekyll-chapterbook/fork
+- label: GitHub             # ← 改：底部导航（原来 "Draft outline"/"Fork at GitHub"
+  url: https://github.com/godricren/probalitiy-and-statistics-for-data-science
+  #   指向主题作者的仓库，且 outline.html/privacy.html 并不存在，直接删掉）
 
-# Navigation shown at the bottom of the page
-# All "url" variables should have a leading slash.
 bottom_nav:
 - label: Home
   url: /index.html
 - label: Book
   url: /book.html
-- label: GitHub
-  url: https://github.com/jasongrimes/jekyll-chapterbook
-- label: Privacy
-  url: /privacy.html
+- label: Contents           # ← 改：加了目录页，删掉了 Privacy
+  url: /contents.html
+- label: GitHub             # ← 改：指向你自己的仓库
+  url: https://github.com/godricren/probalitiy-and-statistics-for-data-science
 
-
-# Whether to show chapter headings as a table of contents at the top of each chapter page.
-# Override in page front matter with disable_toc: true
 in_chapter_toc:
   enabled: true
   h_min: 2
   h_max: 3
 
-# Whether to show chapter heading sub-navigation beneath the active chapter in the sidebar.
-# Override in page front matter with disable_toc: true
 sidebar_toc:
   enabled: false
   h_min: 2
   h_max: 3
 
-#
-# End navigation menus
-#
-
-# Show a link to edit each page on GitHub
 github_edit:
   enabled: true
-  base_url: https://github.com/jasongrimes/jekyll-chapterbook/edit/master/
+  base_url: https://github.com/godricren/probalitiy-and-statistics-for-data-science/edit/master/
+  # ↑ 改：页头 "edit on GitHub" 按钮，原来指向主题作者仓库
 
-# Custom CSS
 extra_css:
 
-# Chapters can be hidden from navigation by adding ".draft" to the index at the start of their filename.
-# (For example, rename 010-introduction.md to 010.draft-introduction.md)
-#
-# To make the drafts appear in the navigation in development environments,
-# set show_drafts_in_dev to true.
 show_drafts_in_dev: false
-
-
-
-
 
 exclude:
   - _drafts
@@ -106,23 +64,17 @@ exclude:
 
 page_width: 800px
 
-destination: ./_site
-incremental: false
-regenerate: true
-
 plugins:
-#  - jekyll-feed
-  - jekyll-readme-index
-#  - jemoji
+  - jekyll-readme-index    # GitHub Pages 白名单插件，保留即可
 
 collections:
   chapters:
     output: true
-    permalink: /:collection/:path/
+    # ← 删：permalink: /:collection/:path/（这行是多余的，且与下方 defaults 冲突；
+    #   defaults 的 /:slug:output_ext 优先生成扁平 URL，是主题的设计意图）
   pages:
     output: true
     permalink: /:slug:output_ext
-
 
 defaults:
   -
@@ -133,12 +85,11 @@ defaults:
       layout: "chapter"
       permalink: /:slug:output_ext
 
-# Markdown render engine.
 markdown:         kramdown
 kramdown:
   auto_ids:               true
   input:                  GFM
-  math_engine:            mathjax
+  math_engine:            mathjax        # 配合第 4 步的 MathJax，保留
   smart_quotes:           lsquo,rsquo,ldquo,rdquo
   toc_levels:             1..6
   syntax_highlighter:     rouge
